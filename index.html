@@ -295,7 +295,7 @@
       totalEl.textContent = formatoUSD(calcularTotal());
     }
 
-function generarTextoPedido() {
+    function generarTextoPedido() {
       const entries = Object.entries(carrito);
       if (entries.length === 0) return null;
 
@@ -325,26 +325,6 @@ function generarTextoPedido() {
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-   function enviarWhatsApp() {
-  const texto = generarTextoPedido();
-  if (!texto) {
-    mostrarMensaje('Agrega al menos un producto primero.', true);
-    return;
-  }
-
-
-  const telefonoFijo = '04147900054';
-  const inputNumero = document.getElementById('whatsapp-numero').value.replace(/\D/g, '');
-  const numeroDestino = telefonoFijo || inputNumero;
-
-  const url = numeroDestino
-    ? `https://wa.me/${numeroDestino}?text=${encodeURIComponent(texto)}`
-    : `https://wa.me/?text=${encodeURIComponent(texto)}`;
-
-  window.open(url, '_blank', 'noopener,noreferrer');
-
-    }
-
     function copiarResumen() {
       const texto = generarTextoPedido();
       if (!texto) {
@@ -362,7 +342,6 @@ function generarTextoPedido() {
       el.className = `text-xs text-center font-medium min-h-[16px] ${esError ? 'text-red-600' : 'text-emerald-700'}`;
     }
 
-  
     renderCatalogo();
     renderCarrito();
   </script>
