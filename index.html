@@ -295,15 +295,12 @@
       totalEl.textContent = formatoUSD(calcularTotal());
     }
 
-    function generarTextoPedido() {
+function generarTextoPedido() {
       const entries = Object.entries(carrito);
       if (entries.length === 0) return null;
 
-      const cliente = document.getElementById('cliente-nombre').value.trim();
       const tipoLista = modoPrecio === 'mayor' ? 'AL MAYOR' : 'AL DETAL';
-      let lineas = [`*Pedido App Tequetrigo (${tipoLista})*`];
-      if (cliente) lineas.push(`Cliente/Negocio: ${cliente}`);
-      lineas.push('');
+      let lineas = [`*Pedido App Tequetrigo (${tipoLista})*`, ''];
 
       entries.forEach(([id, cant]) => {
         const prod = productos.find((p) => p.id === id);
@@ -314,6 +311,18 @@
       lineas.push('');
       lineas.push(`*Total estimado: ${formatoUSD(calcularTotal())}*`);
       return lineas.join('\n');
+    }
+
+    function enviarWhatsApp() {
+      const texto = generarTextoPedido();
+      if (!texto) {
+        mostrarMensaje('Agrega al menos un producto primero.', true);
+        return;
+      }
+
+      const numeroDestino = '584147900054';
+      const url = `https://wa.me/${numeroDestino}?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
    function enviarWhatsApp() {
