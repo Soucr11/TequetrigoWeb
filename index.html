@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Tequetrigo | Masa de Pastelitos y Tequeños</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFBF2;
+      color: #2B1A10;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Encabezado -->
+  <header class="bg-[#2B1A10] text-amber-50 sticky top-0 z-30 shadow-md border-b border-amber-500/20">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400 text-[#2B1A10] flex items-center justify-center font-display text-2xl font-bold shadow">
+          T
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-amber-300">App Tequetrigo</h1>
+          <p class="text-xs text-amber-100/80">Masa de pastelitos y tequeños frescos</p>
+        </div>
+      </div>
+
+      <!-- Selector Al Mayor / Al Detal -->
+      <div class="flex items-center bg-[#3E2618] p-1 rounded-xl border border-amber-400/30">
+        <button id="btn-mayor" onclick="cambiarModo('mayor')"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-amber-400 text-[#2B1A10]">
+          Al Mayor
+        </button>
+        <button id="btn-detal" onclick="cambiarModo('detal')"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition text-amber-100 hover:text-white">
+          Al Detal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-amber-100 via-[#FFF4DC] to-orange-100 border-b border-amber-200/80">
+    <div class="max-w-6xl mx-auto px-4 py-10 sm:py-12 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="max-w-2xl space-y-3">
+        <span id="badge-modo" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500 text-white">
+          Mostrando precios: Al Mayor
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#2B1A10] leading-tight">
+          Calidad constante en cada kilo y cada paquete
+        </h2>
+        <p class="text-[#5C3D28] text-base">
+          Consulta la lista de precios actualizada, alterna entre <strong>Al Mayor</strong> y <strong>Al Detal</strong> y arma tu pedido en segundos.
+        </p>
+      </div>
+      <div class="bg-white/90 backdrop-blur rounded-2xl p-5 border border-amber-200 shadow-sm w-full md:w-auto min-w-[260px]">
+        <p class="text-xs uppercase tracking-wider font-bold text-amber-700">Lista activa</p>
+        <p id="resumen-modo" class="text-2xl font-display font-bold text-[#2B1A10] mt-1">Precios Al Mayor</p>
+        <p class="text-xs text-[#6E4B32] mt-1">Precios expresados en USD ($)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="max-w-6xl mx-auto w-full px-4 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8 flex-1">
+
+    <!-- Catálogo -->
+    <div class="lg:col-span-2 space-y-10">
+
+      <!-- Masa de pastelitos -->
+      <section>
+        <div class="flex items-center justify-between border-b-2 border-amber-300 pb-2 mb-5">
+          <h3 class="text-2xl font-bold text-[#2B1A10]">Masa de pastelitos</h3>
+          <span class="text-xs font-semibold text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-full">De kilo y medio kilo</span>
+        </div>
+        <div id="grid-pastelitos" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Tequeños -->
+      <section>
+        <div class="flex items-center justify-between border-b-2 border-amber-300 pb-2 mb-5">
+          <h3 class="text-2xl font-bold text-[#2B1A10]">Tequeños</h3>
+          <span class="text-xs font-semibold text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-full">Varias presentaciones</span>
+        </div>
+        <div id="grid-tequenos" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+    </div>
+
+    <!-- Carrito / Resumen de pedido -->
+    <aside class="lg:col-span-1">
+      <div class="bg-white rounded-2xl border border-amber-200 shadow-md p-5 sticky top-24 space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xl font-bold text-[#2B1A10]">Tu pedido</h3>
+          <button onclick="vaciarCarrito()" class="text-xs font-semibold text-red-600 hover:underline">
+            Limpiar
+          </button>
+        </div>
+
+        <div id="lista-carrito" class="divide-y divide-amber-100 max-h-72 overflow-y-auto text-sm">
+          <p class="text-[#7A5840] py-6 text-center">Aún no has agregado productos.</p>
+        </div>
+
+        <div class="border-t border-amber-200 pt-4 space-y-2">
+          <div class="flex items-center justify-between text-base font-bold text-[#2B1A10]">
+            <span>Total estimado</span>
+            <span id="total-pedido" class="text-xl text-amber-700">$0.00</span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <button onclick="enviarWhatsApp()"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shadow">
+            Enviar pedido por WhatsApp
+          </button>
+          <button onclick="copiarResumen()"
+            class="w-full py-2.5 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#2B1A10] font-semibold text-sm transition">
+            Copiar resumen de texto
+          </button>
+          <p id="mensaje-estado" class="text-xs text-center text-emerald-700 font-medium min-h-[16px]"></p>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="bg-[#2B1A10] text-amber-100/75 text-xs py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span><strong>App Tequetrigo</strong> — Lista de precios y pedidos</span>
+      <span>Precios en USD ($)</span>
+    </div>
+  </footer>
+
+  <script>
+    const productos = [
+      // Masa de pastelitos - De kilo
+      { id: 'past-1k-2', categoria: 'pastelitos', nombre: 'Masa de pastelitos (De kilo)', detalle: 'Número 2 • 1 Kg', mayor: 2.50, detal: 2.70 },
+      { id: 'past-1k-3', categoria: 'pastelitos', nombre: 'Masa de pastelitos (De kilo)', detalle: 'Número 3 • 1 Kg', mayor: 2.50, detal: 2.70 },
+      { id: 'past-1k-4', categoria: 'pastelitos', nombre: 'Masa de pastelitos (De kilo)', detalle: 'Número 4 • 1 Kg', mayor: 2.50, detal: 2.70 },
+      // Masa de pastelitos - De medio kilo
+      { id: 'past-05k-3', categoria: 'pastelitos', nombre: 'Masa de pastelitos (De medio kilo)', detalle: 'Número 3 • 0.5 Kg', mayor: 1.25, detal: 1.50 },
+
+      // Tequeños
+      { id: 'teq-coctel-20', categoria: 'tequenos', nombre: 'Tequeños Coctel', detalle: '20 unidades', mayor: 7.00, detal: 7.00 },
+      { id: 'teq-pasapalo-50', categoria: 'tequenos', nombre: 'Tequeños Pasapalos', detalle: '50 unidades', mayor: 4.50, detal: 4.70 },
+      { id: 'teq-pasapalo-25', categoria: 'tequenos', nombre: 'Tequeños Pasapalos', detalle: '25 unidades', mayor: 2.25, detal: 2.50 },
+      { id: 'teq-jumbo-20', categoria: 'tequenos', nombre: 'Tequeños Jumbos', detalle: '20 unidades', mayor: 6.00, detal: 6.40 },
+      { id: 'teq-jumbo-10', categoria: 'tequenos', nombre: 'Tequeños Jumbos', detalle: '10 unidades', mayor: 3.00, detal: 3.30 },
+      { id: 'teq-escolar-20', categoria: 'tequenos', nombre: 'Tequeños Escolares', detalle: '20 unidades', mayor: 3.50, detal: 3.70 },
+    ];
+
+    let modoPrecio = 'mayor'; // 'mayor' | 'detal'
+    let carrito = {}; // { [id]: cantidad }
+
+    function formatoUSD(valor) {
+      return '$' + valor.toFixed(2);
+    }
+
+    function cambiarModo(nuevoModo) {
+      modoPrecio = nuevoModo;
+
+      const btnMayor = document.getElementById('btn-mayor');
+      const btnDetal = document.getElementById('btn-detal');
+      const badge = document.getElementById('badge-modo');
+      const resumen = document.getElementById('resumen-modo');
+
+      if (nuevoModo === 'mayor') {
+        btnMayor.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition bg-amber-400 text-[#2B1A10]';
+        btnDetal.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition text-amber-100 hover:text-white';
+        badge.textContent = 'Mostrando precios: Al Mayor';
+        resumen.textContent = 'Precios Al Mayor';
+      } else {
+        btnDetal.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition bg-amber-400 text-[#2B1A10]';
+        btnMayor.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition text-amber-100 hover:text-white';
+        badge.textContent = 'Mostrando precios: Al Detal';
+        resumen.textContent = 'Precios Al Detal';
+      }
+
+      renderCatalogo();
+      renderCarrito();
+    }
+
+    function renderCatalogo() {
+      const gridPastelitos = document.getElementById('grid-pastelitos');
+      const gridTequenos = document.getElementById('grid-tequenos');
+
+      gridPastelitos.innerHTML = '';
+      gridTequenos.innerHTML = '';
+
+      productos.forEach((prod) => {
+        const precioActual = prod[modoPrecio];
+        const cantidadEnCarrito = carrito[prod.id] || 0;
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-5 border border-amber-200/90 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div>
+            <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-2">
+              ${prod.detalle}
+            </span>
+            <h4 class="text-lg font-bold text-[#2B1A10]">${prod.nombre}</h4>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-amber-100">
+            <div>
+              <span class="text-xs text-[#7A5840] block">${modoPrecio === 'mayor' ? 'Al Mayor' : 'Al Detal'}</span>
+              <span class="text-2xl font-display font-bold text-amber-700">${formatoUSD(precioActual)}</span>
+            </div>
+            <button onclick="agregarItem('${prod.id}')"
+              class="px-4 py-2 rounded-xl bg-[#2B1A10] hover:bg-amber-600 text-white text-sm font-semibold transition cursor-pointer">
+              + Agregar ${cantidadEnCarrito > 0 ? `(${cantidadEnCarrito})` : ''}
+            </button>
+          </div>
+        `;
+
+        if (prod.categoria === 'pastelitos') {
+          gridPastelitos.appendChild(card);
+        } else {
+          gridTequenos.appendChild(card);
+        }
+      });
+    }
+
+    function agregarItem(id) {
+      carrito[id] = (carrito[id] || 0) + 1;
+      renderCatalogo();
+      renderCarrito();
+    }
+
+    function cambiarCantidad(id, delta) {
+      const nuevaCantidad = (carrito[id] || 0) + delta;
+      if (nuevaCantidad <= 0) {
+        delete carrito[id];
+      } else {
+        carrito[id] = nuevaCantidad;
+      }
+      renderCatalogo();
+      renderCarrito();
+    }
+
+    function vaciarCarrito() {
+      carrito = {};
+      renderCatalogo();
+      renderCarrito();
+      mostrarMensaje('Pedido limpiado.');
+    }
+
+    function calcularTotal() {
+      let total = 0;
+      for (const [id, cant] of Object.entries(carrito)) {
+        const prod = productos.find((p) => p.id === id);
+        if (prod) total += prod[modoPrecio] * cant;
+      }
+      return total;
+    }
+
+    function renderCarrito() {
+      const contenedor = document.getElementById('lista-carrito');
+      const totalEl = document.getElementById('total-pedido');
+      const entries = Object.entries(carrito);
+
+      if (entries.length === 0) {
+        contenedor.innerHTML = '<p class="text-[#7A5840] py-6 text-center">Aún no has agregado productos.</p>';
+        totalEl.textContent = '$0.00';
+        return;
+      }
+
+      contenedor.innerHTML = entries.map(([id, cant]) => {
+        const prod = productos.find((p) => p.id === id);
+        const subtotal = prod[modoPrecio] * cant;
+        return `
+          <div class="py-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-semibold text-[#2B1A10] truncate">${prod.nombre}</p>
+              <p class="text-xs text-[#7A5840]">${prod.detalle} • ${formatoUSD(prod[modoPrecio])} c/u</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="cambiarCantidad('${id}', -1)" class="w-7 h-7 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-[#2B1A10]">-</button>
+              <span class="w-6 text-center font-semibold">${cant}</span>
+              <button onclick="cambiarCantidad('${id}', 1)" class="w-7 h-7 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-[#2B1A10]">+</button>
+              <span class="w-14 text-right font-bold text-[#2B1A10] ml-1">${formatoUSD(subtotal)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = formatoUSD(calcularTotal());
+    }
+
+    function generarTextoPedido() {
+      const entries = Object.entries(carrito);
+      if (entries.length === 0) return null;
+
+      const cliente = document.getElementById('cliente-nombre').value.trim();
+      const tipoLista = modoPrecio === 'mayor' ? 'AL MAYOR' : 'AL DETAL';
+      let lineas = [`*Pedido App Tequetrigo (${tipoLista})*`];
+      if (cliente) lineas.push(`Cliente/Negocio: ${cliente}`);
+      lineas.push('');
+
+      entries.forEach(([id, cant]) => {
+        const prod = productos.find((p) => p.id === id);
+        const subtotal = prod[modoPrecio] * cant;
+        lineas.push(`• ${cant}x ${prod.nombre} (${prod.detalle}) - ${formatoUSD(subtotal)}`);
+      });
+
+      lineas.push('');
+      lineas.push(`*Total estimado: ${formatoUSD(calcularTotal())}*`);
+      return lineas.join('\n');
+    }
+
+   function enviarWhatsApp() {
+  const texto = generarTextoPedido();
+  if (!texto) {
+    mostrarMensaje('Agrega al menos un producto primero.', true);
+    return;
+  }
+
+
+  const telefonoFijo = '04147900054';
+  const inputNumero = document.getElementById('whatsapp-numero').value.replace(/\D/g, '');
+  const numeroDestino = telefonoFijo || inputNumero;
+
+  const url = numeroDestino
+    ? `https://wa.me/${numeroDestino}?text=${encodeURIComponent(texto)}`
+    : `https://wa.me/?text=${encodeURIComponent(texto)}`;
+
+  window.open(url, '_blank', 'noopener,noreferrer');
+
+    }
+
+    function copiarResumen() {
+      const texto = generarTextoPedido();
+      if (!texto) {
+        mostrarMensaje('No hay productos para copiar.', true);
+        return;
+      }
+      navigator.clipboard.writeText(texto).then(() => {
+        mostrarMensaje('Resumen copiado al portapapeles.');
+      });
+    }
+
+    function mostrarMensaje(msg, esError = false) {
+      const el = document.getElementById('mensaje-estado');
+      el.textContent = msg;
+      el.className = `text-xs text-center font-medium min-h-[16px] ${esError ? 'text-red-600' : 'text-emerald-700'}`;
+    }
+
+  
+    renderCatalogo();
+    renderCarrito();
+  </script>
+</body>
+</html>
